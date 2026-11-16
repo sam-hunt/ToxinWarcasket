@@ -96,7 +96,7 @@ unchanged), so one noun serves every slot and no lookup file is needed.
 | Toxin / Hazard warcasket vacuum resistance (toggles) | 毒素型战棺真空抗性 / 险境型战棺真空抗性 | Noun phrase; 真空抗性 per the vacuum resistance row. |
 | When enabled, ... When disabled, ... (toggle tooltip frame) | 启用后，… 禁用后，… | Vanilla's option-tooltip shape per `l10n/languages/ChineseSimplified.md`. |
 | refill (the tank, by absorbing) | 回填 | Coined; pending native review. |
-| "Specialized spacer-tech warcasket ... with standard protection" | 特化型太空时代级别战棺`<part>`，在不增加机体重量的同时极大幅提升了防护性 | Community pack's Siegebreaker / Controller / Sarcophagus openers, every "standard protection" part; our 7th-gen feature clause follows unchanged. |
+| "Specialized spacer-tech warcasket ... with standard protection" | 特化型太空时代级别战棺`<part>`，在不增加机体重量的同时极大幅度提升了防护性 | Community pack's Siegebreaker / Controller / Sarcophagus openers, every "standard protection" part, with the pack's 极大幅 completed to 极大幅度 as Biotech's `Apparel_MechlordSuit.description` writes it (极大幅 alone is not a word); our 7th-gen feature clause follows unchanged. |
 | 10th-generation paragraph (`TXWC_SpacerLoreGeneration`) | 第十代战棺有些特殊，它们是用从海盗那里收缴的设备改造而成的…… | Community pack's Siegebreaker text verbatim (loose, as the pack is), its —— reflowed to a comma like the 7th-gen paragraph. |
 | veteran raiders (VFEP's spacer-warcasket pirates) | 前来袭击的精英机兵 | The pack's `VFEP_Veteran.label` = 精英机兵 (1.6 PawnKindDef.xml), the name players see on those raiders; 袭击 from Core. Same as zh-Hant. |
 | shield bubble / psychic resistance / no speed penalty | 能量护盾 / 心灵抗性 / 无移动速度惩罚 | Shipcracker glossary (能量护盾); Core 心灵敏感度 family; Core `MoveSpeed.label` = 移动速度. |

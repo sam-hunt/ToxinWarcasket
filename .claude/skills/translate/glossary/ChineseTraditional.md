@@ -100,7 +100,7 @@ unchanged), so one noun serves every slot and no lookup file is needed.
 | (included by spacer tier) (suffix) | (太空級已包含) | Same solid ASCII-paren, no-leading-space shape as the other suffixes. |
 | Toxin / Hazard warcasket vacuum resistance (toggles) | 毒素型戰棺真空抵抗力 / 險境型戰棺真空抵抗力 | Sibling noun-phrase labels. |
 | When enabled, ... When disabled, ... (toggle tooltip frame) | 啟用時，… 停用時，… | Vanilla's option-tooltip shape per `l10n/languages/ChineseTraditional.md`, as Shipcracker. |
-| Specialized spacer-tech warcasket X with standard protection (opener) | 特化型太空科技戰棺X，在不增加機體重量的同時極大幅提升了防護性。 | zh-Hans pack's Siegebreaker / Controller / Sarcophagus opener (特化型太空时代级别战棺X，在不增加机体重量的同时极大幅提升了防护性), with the inherited 特化型太空科技 prefix. Loose for "standard protection", but it is how the pack reads on every spacer set, as the 7th-gen opener follows the pack's Cataphract. |
+| Specialized spacer-tech warcasket X with standard protection (opener) | 特化型太空科技戰棺X，在不增加機體重量的同時極大地提升了防護性。 | zh-Hans pack's Siegebreaker / Controller / Sarcophagus opener (特化型太空时代级别战棺X，在不增加机体重量的同时极大幅提升了防护性), with the inherited 特化型太空科技 prefix and the pack's 极大幅, not a word in either script, written 極大地 as Biotech's zh-Hant `Apparel_MechlordSuit.description` has it. Loose for "standard protection", but it is how the pack reads on every spacer set, as the 7th-gen opener follows the pack's Cataphract. |
 | 10th-generation paragraph | 第十代戰棺有些特殊，它們是… | zh-Hans pack's paragraph (repeated on every spacer set, here from `VFEP_WarcasketHelmet_Siegebreaker.description`), dash reflowed into ，; 兼容性→相容性 (Core `Incompatible` 不相容), 借助→藉助, quotes →「戰棺」. |
 | veteran raiders | 前來襲擊的精英機兵 | zh-Hans pack `VFEP_Veteran.label` 精英机兵 (fetched 2026-10-22 from q847633684/Vanilla-Expanded-ZH 1.6 PawnKindDef.xml); 精英 attested in zh-Hant (Odyssey 打撈者精英). |
 | spacer components | 高級零件 | Core `ComponentSpacer.label`. |
@@ -125,6 +125,5 @@ Coinages from the 2026-10-17 VRE Waster update, pending native review:
 setting label 毒氣罐供荒地人吸收毒氣, and 保持活躍 for the mutations staying active.
 
 Coinages from the 2026-10-22 v1.2 update, pending native review: 太空級
-(spacer tier), the adopted pack opener's 極大幅 for "standard protection",
-前來襲擊的精英機兵 (veteran raiders), 隔熱性能 and 心靈抗性 in the spacer tier
-tooltip.
+(spacer tier), 前來襲擊的精英機兵 (veteran raiders), 隔熱性能 and 心靈抗性 in the
+spacer tier tooltip.
