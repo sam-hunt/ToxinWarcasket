@@ -23,20 +23,27 @@ Steps, each with its intermediate left in --work:
                 Feathered 2 px for the composite; the binary mask tells the encoder which pixels may ever
                 change.
 3. c640/        Every frame downscaled with a Hamming filter (Lanczos rings on a 3x reduction, and LZW pays
-                for that ringing every frame) and denoised in time: a pixel whose change to both
-                neighbouring frames is below DENOISE is averaged with them. Outside the mask the frame is
-                background.png, the mean of all 72 frames, which removes the codec's frame-to-frame noise
-                from everything that does not move.
-4. Preview.gif  One global 256-colour palette (libimagequant over three spread frames). Frame 0 is
+                for that ringing every frame). Outside the mask the frame is background.png, the mean of
+                all 72 frames, which removes the codec's frame-to-frame noise from everything that does
+                not move.
+4. held/        The frames as the GIF shows them. A clean encode is 2.87 MiB, so each pixel holds one
+                colour for as long as the true colour stays within BAND of it, then moves on: every frame
+                shows every pixel within BAND of the truth. The runs are the longest possible (a run ends
+                when the truth's spread over it would exceed 2 x BAND, and shows its mean, kept inside the
+                band), which is half the repaints of holding a colour until the truth has left it behind,
+                for the same worst error.
+5. Preview.gif  One global 256-colour palette (libimagequant over three spread frames). Frame 0 is
                 dithered outside the mask and not inside it, like every later frame, so frame 0 -> 1 shows
-                no texture jump. Later frames carry only what changed, and a pixel keeps its last emitted
-                colour until the truth has moved more than GATE from it. Outside the mask nothing ever
-                changes. Delays run 8/8/9 cs so 72 frames take exactly 6.00 s.
+                no texture jump. Later frames carry only the pixels whose run ended. Outside the mask
+                nothing ever changes. Delays run 8/8/9 cs so 72 frames take exactly 6.00 s.
 
-Tuning record (640x360, 72 frames, 45% mask): GATE 0 2.98 MB, 17 1.11 MB, 18 1.07 MB, 19 1.03 MB
-(shipped), 20 0.98 MB, 22 0.91 MB. The family cost model and the levers it rejected (dropped frames,
-lossy LZW, a smaller palette, smaller frames) are in ../PREVIEW_GIF_FROM_MP4.md. The build is
-deterministic: a rerun on the same inputs is byte-identical.
+Tuning record (640x360, 72 frames, 45% mask): BAND 8 1.14 MiB, 9 1.05 MiB, 10 0.97 MiB (shipped),
+11 0.91 MiB. Holding a colour until the truth has moved a gate away from it, then snapping to the truth,
+needs a gate of 19 to fit and leaves the moving region 8.5 rms from the clean frames where BAND 10 leaves
+it 6.3 (3.3 of either is the palette). Averaging quiet pixels with their neighbouring frames before the
+hold lets no tighter band fit. The family cost model and the levers it rejected (dropped frames, lossy
+LZW, a smaller palette, smaller frames) are in ../PREVIEW_GIF_FROM_MP4.md. The build is deterministic:
+a rerun on the same inputs is byte-identical.
 
 Requires Pillow built with libimagequant (Pillow 9.0's binding returns a one-colour palette for odd
 sizes, so the palette is learned at 640 wide and the colour count asserted), gifsicle, and ffmpeg.
@@ -47,8 +54,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageMath, ImageStat
 
 SIZE = (640, 360)
 MOTION_THRESHOLD = 12   # /255, against frame 0 at 640x360
-DENOISE = 12            # /255: a moving-region pixel changing less than this to both neighbours is averaged
-GATE = 19               # /255: a pixel keeps its emitted colour until the truth has moved further than this
+BAND = 10               # /255: the furthest a shown pixel may sit from its true colour
 DELAYS = (8, 8, 9)      # centiseconds, repeating: 72 frames = 600 cs
 LIMIT = 1048576
 KRITA_FFMPEG = '/mnt/c/Program Files (x86)/Steam/steamapps/common/Krita/krita/bin/ffmpeg.exe'
@@ -58,10 +64,20 @@ def log(msg):
     print(f'[preview-gif] {msg}', flush=True)
 
 
+def max_channel(im):
+    r, g, b = im.split()
+    return ImageChops.lighter(ImageChops.lighter(r, g), b)
+
+
 def max_channel_diff(a, b):
-    d = ImageChops.difference(a, b)
-    r, g, bl = d.split()
-    return ImageChops.lighter(ImageChops.lighter(r, g), bl)
+    return max_channel(ImageChops.difference(a, b))
+
+
+def fresh(im):
+    """Pillow keeps RGB as four bytes per pixel, and composite() and paste() blend their mask into the
+    padding byte, which libimagequant then reads as alpha and builds a visibly worse palette from. A
+    fresh buffer pads with 255, exactly as the frame would reload from its PNG."""
+    return Image.frombytes('RGB', im.size, im.tobytes())
 
 
 def extract_frames(mp4, work, ffmpeg):
@@ -121,45 +137,68 @@ def temporal_mean(frames):
 def composite(uniq, feathered, work):
     out = os.path.join(work, 'c640'); os.makedirs(out, exist_ok=True)
     small = [im.resize(SIZE, Image.HAMMING) for im in uniq]
-    n, still = len(small), lambda a, b: max_channel_diff(a, b).point(lambda v: 255 if v < DENOISE else 0)
-    denoised = []
-    for i, c in enumerate(small):
-        p, q = small[i - 1], small[(i + 1) % n]
-        quiet = ImageChops.multiply(still(c, p), still(c, q))
-        denoised.append(Image.composite(Image.blend(Image.blend(p, q, 0.5), c, 0.5), c, quiet))
     background = temporal_mean(small)
     background.save(os.path.join(work, 'background.png'))
     frames = []
-    for i, h in enumerate(denoised):
-        c = Image.composite(h, background, feathered)
-        # Pillow keeps RGB as four bytes per pixel and composite() blends the mask into the padding byte,
-        # which libimagequant then reads as alpha and builds a visibly worse palette from. A fresh buffer
-        # pads with 255, exactly as the frame would reload from its PNG.
-        c = Image.frombytes('RGB', c.size, c.tobytes())
+    for i, im in enumerate(small):
+        c = fresh(Image.composite(im, background, feathered))
         c.save(os.path.join(out, f'c{i:02d}.png')); frames.append(c)
     return frames
 
 
-def encode(frames, binary, out_path, work):
-    n = len(frames); W, H = SIZE
+def hold(comps, work):
+    """Each pixel's colour over the loop as the fewest constant runs that stay within BAND of the truth."""
+    out = os.path.join(work, 'held'); os.makedirs(out, exist_ok=True)
+    over = lambda hi, lo: max_channel(ImageChops.subtract(hi, lo)).point(lambda v: 255 if v > 2 * BAND else 0)
+    wide = lambda im: [c.convert('I') for c in im.split()]
+
+    def colour(lo, hi, total, count):
+        """A run's mean, pulled inside the range that is within BAND of every frame in the run."""
+        return Image.merge('RGB', [
+            ImageMath.eval('convert(min(max((t + n / 2) / n, h - b), l + b), "L")', t=t, n=count, h=h, l=l, b=BAND)
+            for l, h, t in zip(wide(lo), wide(hi), total)])
+
+    lo, hi, total, count, ended = comps[0].copy(), comps[0].copy(), wide(comps[0]), Image.new('I', SIZE, 1), [None]
+    for f in comps[1:]:
+        new_lo, new_hi = ImageChops.darker(lo, f), ImageChops.lighter(hi, f)
+        brk = over(new_hi, new_lo)                              # pixels whose run cannot take this frame
+        ended.append((brk, colour(lo, hi, total, count)))       # the colour of the run that just ended
+        new_lo.paste(f, (0, 0), brk); new_hi.paste(f, (0, 0), brk)
+        lo, hi = new_lo, new_hi
+        total = [ImageMath.eval('t + c', t=t, c=c) for t, c in zip(total, wide(f))]
+        count = ImageMath.eval('n + 1', n=count)
+        for t, c in zip(total, wide(f)):
+            t.paste(c, (0, 0), brk)
+        count.paste(1, (0, 0), brk)
+    cur, held = colour(lo, hi, total, count), [None] * len(comps)
+    for i in range(len(comps) - 1, -1, -1):
+        held[i] = fresh(cur)
+        if i:
+            cur.paste(ended[i][1], (0, 0), ended[i][0])
+    worst = max(max_channel_diff(h, c).getextrema()[1] for h, c in zip(held, comps))
+    assert worst <= BAND, f'a held pixel is {worst}/255 from the truth, over BAND {BAND}'
+    for i, h in enumerate(held):
+        h.save(os.path.join(out, f'h{i:02d}.png'))
+    return held
+
+
+def encode(comps, held, binary, out_path, work):
+    n = len(comps); W, H = SIZE
     sample = Image.new('RGB', (W, H * 3))
     for k, i in enumerate((0, n // 3, 2 * n // 3)):
-        sample.paste(frames[i], (0, H * k))
+        sample.paste(comps[i], (0, H * k))
     pal = sample.quantize(256, method=Image.LIBIMAGEQUANT)
     assert len(pal.getcolors(256)) > 8, 'libimagequant returned a collapsed palette'
     remap = lambda im: im.quantize(palette=pal, dither=Image.NONE)
     outside = binary.point(lambda v: 0 if v else 255)
     tmp = os.path.join(work, 'gif'); os.makedirs(tmp, exist_ok=True)
-    paths, prev = [], None
-    for i, f in enumerate(frames):
-        if i == 0:
-            fr = pal.crop((0, 0, W, H)); fr.paste(remap(f), (0, 0), binary)
-        else:
-            cand = remap(f)
-            moved = max_channel_diff(cand.convert('RGB'), prev.convert('RGB')).point(lambda v: 255 if v > GATE else 0)
-            keep = ImageChops.lighter(moved.point(lambda v: 255 - v), outside)
-            fr = cand.copy(); fr.paste(prev, (0, 0), keep)
-        p = os.path.join(tmp, f'f{i:03d}.gif'); fr.save(p, interlace=False); paths.append(p); prev = fr
+    first = pal.crop((0, 0, W, H)); first.paste(remap(held[0]), (0, 0), binary)
+    paths = []
+    for i, h in enumerate(held):
+        fr = first
+        if i:
+            fr = remap(h); fr.paste(first, (0, 0), outside)
+        p = os.path.join(tmp, f'f{i:03d}.gif'); fr.save(p, interlace=False); paths.append(p)
     args = ['gifsicle', '-O3', '--no-warnings', '--loopcount=forever']
     for i, p in enumerate(paths):
         args += [f'-d{DELAYS[i % len(DELAYS)]}', p]
@@ -168,27 +207,28 @@ def encode(frames, binary, out_path, work):
 
 
 def main():
-    global GATE
+    global BAND
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--mp4', default='.steamworkshop/Preview.mp4')
     ap.add_argument('--out', default='.steamworkshop/Preview.gif')
     ap.add_argument('--work', help='intermediates directory (default: a fresh temp dir, removed on success)')
     ap.add_argument('--ffmpeg', default=shutil.which('ffmpeg') or KRITA_FFMPEG)
-    ap.add_argument('--gate', type=int, default=GATE, help='tuning only; the shipped value is GATE')
+    ap.add_argument('--band', type=int, default=BAND, help='tuning only; the shipped value is BAND')
     ap.add_argument('--force', action='store_true', help='write even over the limit (reference encodes)')
     a = ap.parse_args()
-    GATE = a.gate
+    BAND = a.band
     work = a.work or tempfile.mkdtemp(prefix='preview-gif-')
     os.makedirs(work, exist_ok=True)
     uniq = extract_frames(a.mp4, work, a.ffmpeg)
     binary, feathered = build_mask([im.resize(SIZE, Image.BOX) for im in uniq], work)
     frames = composite(uniq, feathered, work)
-    size = encode(frames, binary, a.out + '.tmp', work)
+    held = hold(frames, work)
+    size = encode(frames, held, binary, a.out + '.tmp', work)
     if size >= LIMIT and not a.force:
         os.remove(a.out + '.tmp')
         sys.exit(f'[preview-gif] {size} bytes is over the {LIMIT} byte Workshop limit; nothing written')
     os.replace(a.out + '.tmp', a.out)
-    log(f'wrote {a.out}: {size} bytes ({size / LIMIT:.1%} of the limit), {len(frames)} frames, gate {GATE}')
+    log(f'wrote {a.out}: {size} bytes ({size / LIMIT:.1%} of the limit), {len(frames)} frames, band {BAND}')
     if not a.work:
         shutil.rmtree(work)
 

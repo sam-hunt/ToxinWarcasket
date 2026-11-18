@@ -335,7 +335,8 @@ inherited from the Shipcracker glossaries so the two sets read as one family in-
   with a preview-only SteamCMD update after each in-game upload (which resets it).
   `Scripts/preview-gif.py` rebuilds it from the artist's MP4 (kept outside the repo) and its
   header is the record of the method and size tuning; version bumps go through the `gif-patch`
-  skill instead. The family guide for the next commission is `../PREVIEW_GIF_FROM_MP4.md`.
+  skill instead. `Docs/Research/Preview-GIF-Transcode.md` records the delivery's measurements,
+  and the family guide for the next commission is `../PREVIEW_GIF_FROM_MP4.md`.
 
 **Releases:** run the `/release` skill, or by hand: rename the `## [Unreleased]` section of
 `CHANGELOG.md` to `## [X.Y.Z] - date` (changes are recorded there as they land, so nothing is
