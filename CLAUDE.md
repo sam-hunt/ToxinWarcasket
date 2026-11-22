@@ -204,7 +204,7 @@ TODOs.md         - Scoping notes for the feature work that has not landed yet
 - **Warnings are build errors.** The csproj sets `TreatWarningsAsErrors`, so every compiler and
   analyzer warning fails the build, locally, in the Stop hook and in CI. `.editorconfig`
   severities at `warning` block the build; `suggestion` is IDE-only.
-- **Patch timing is the load-bearing hazard of this mod.** `PatchAll()` runs from a
+- **Patch timing is the load-bearing hazard of this mod.** The patches are applied from a
   `[StaticConstructorOnStartup]` (`ModInit.cs`), *not* a `Mod` subclass constructor, on purpose:
   Mod constructors run before defs load, and applying a detour JIT-compiles the target and runs
   its declaring type's static ctor. Our targets will often be VFEP's own methods, and a VFEP type
@@ -212,6 +212,10 @@ TODOs.md         - Scoping notes for the feature work that has not landed yet
   v1.1.0 CWTL incident). Static ctors on startup run after defs load, so foreign targets are safe
   there. The settings' `Mod` subclass (`ToxinWarcasketMod`) stays free of patches and def access
   for the same reason.
+- **`ModInit` patches class by class, never through `Harmony.PatchAll`**, which stops at the
+  first class that throws: a failing class costs its own patch and an error in the log, and
+  every other class and `Startup.Run` still run. A new patch needs only its `[HarmonyPatch]`
+  attribute to be picked up.
 - **Mod settings override def fields, never shadow them.** `Source/1.6/Settings/` writes each
   setting onto its def's props (at startup and whenever the window closes) and reads its default
   from that same def field, so every reader, vanilla's and VEF's included, sees the setting
