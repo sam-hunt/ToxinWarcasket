@@ -4,7 +4,7 @@
 
 [h1]简介[/h1]
 
-毒素型是一项令人叹服又毫无道德的工程壮举，属于第七代战棺，以VFE海盗的骑士型机体为基础。它的装甲达到突击型的水准，机体略轻，三个部件共用一个毒气罐。先用毒气淹没阵地，再毫发无伤地攻下它，事后清理空气还能回收一部分毒气。需要Biotech。
+毒素型是一项令人叹服又毫无道德的工程壮举，属于第七代战棺，以VFE海盗的骑士型机体为基础。它的装甲达到突击型的水准，机体略轻，三个部件共用一个毒气罐。先用毒气淹没阵地，再毫发无伤地攻下它，事后清理空气还能回收一部分毒气。需要生物技术。
 
 [hr][/hr]
 [h1]套装[/h1]
@@ -19,9 +19,9 @@
 [hr][/hr]
 [h1]模组兼容性[/h1]
 [list]
-[*]可安全添加至现有存档。
-[*]仍有殖民者封在这套战棺里时，不可安全移除。
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2723801948]Vanilla Factions Expanded - Pirates[/url]和Biotech DLC：必需。
+[*]可以放心加入现有存档。
+[*]有人仍封在这套战棺里时，不能放心移除本模组。
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2723801948]Vanilla Factions Expanded - Pirates[/url]和生物技术DLC：必需。
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=1909914131]Save Our Ship 2[/url]：与VFE海盗自带套装遵循相同规则，具备舱外活动（EVA）能力。
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2983471725]Vanilla Races Expanded - Waster[/url]：毒气罐中有毒气时，对污骸种驾驶员的毒气吸收基因视同毒气（设置选项，默认开启）。
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044]Combat Extended[/url]：护甲值、体积与体积携带能力和其他太空时代战棺相当，头盔可隔绝CE烟雾。
@@ -29,14 +29,14 @@
 
 [hr][/hr]
 [h1]常见问题[/h1]
-[b]问：需要Biotech吗？[/b]
-答：需要。毒气只在Biotech中存在，整套装备都围绕它设计。
+[b]问：需要生物技术吗？[/b]
+答：需要。毒气只在生物技术中存在，整套装备都围绕它设计。
 
 [b]问：它和VFE海盗的险境型有什么不同？[/b]
 答：险境型是全能型：更轻，防火，不会中毒，也不受心灵效果影响，但利器和钝器护甲更薄。毒素型只为毒气而造，攻守皆然。它以更重的机体换来更强的护甲和毒气罐，对毒液、火焰、极端温度等却仍然更脆弱。可通过可选设置为任一套装加上太空时代战棺的真空抗性，按你的喜好区分两者。
 
 [b]问：怎么获得？[/b]
-答：研究VFE海盗的「特化型战棺」和Biotech的「毒气」项目，然后像其他套装一样在战棺铸造厂完成改造。各部件可以与VFE海盗自带的套装随意混搭。
+答：研究VFE海盗的「特化型战棺」和生物技术的「毒气」项目，然后像其他套装一样在战棺铸造厂完成改造。各部件可以与VFE海盗自带的套装随意混搭。
 
 
 [hr][/hr]

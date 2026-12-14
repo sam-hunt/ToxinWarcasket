@@ -1,6 +1,6 @@
 Toxin-Kriegssarg
 
-Ein neuer Kriegssarg, gebaut für die chemische Kriegsführung, für [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2723801948]Vanilla Factions Expanded - Pirates[/url].
+Ein neuer Kriegssarg für [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2723801948]Vanilla Factions Expanded - Pirates[/url], gebaut für die chemische Kriegsführung.
 
 [h1]Überblick[/h1]
 
@@ -9,17 +9,17 @@ Der Toxin-Kriegssarg, ein beeindruckend unethisches Meisterwerk der Ingenieursku
 [hr][/hr]
 [h1]Das Set[/h1]
 [list]
-[*][b]Torso:[/b] der Tank mit Gas für fast drei Giftrucksäcke, der auf dieselbe Weise mit Sprit nachgeladen wird. 'Tank ablassen' leert ihn als wachsende Wolke rund um den Piloten, ein erneuter Klick hält den Rest zurück.
+[*][b]Torso:[/b] der Tank mit Gas für fast drei Giftrucksäcke, der sich wie ein Giftrucksack mit Sprit nachladen lässt. 'Tank ablassen' leert ihn als wachsende Wolke rund um den Piloten, ein erneuter Klick hält den Rest zurück.
 [*][b]Schulterpanzer:[/b] die Gasdüsen. Jeder Gasstoß versprüht einen Kegel aus dem Tank, vier pro vollem Tank, ohne Tank zwei eigene. Beim Zielen siehst du, wo das Gas landet und wie weit es treibt.
-[*][b]Helm:[/b] das Atemgerät. Wie eine Gasmaske immun gegen Giftgas, dazu die Fähigkeit, Gase um den Piloten in den Tank zu saugen (entfernt auch Rauch, Verwesungsgeruch und Deadlife-Staub!).
+[*][b]Helm:[/b] das Atemgerät. Wie eine Gasmaske immun gegen die Belastung durch Giftgas, dazu die Fähigkeit, Gase um den Piloten in den Tank zu saugen (entfernt auch Rauch, Verwesungsgeruch und Deadlife-Staub!).
 [/list]
 
-In den Mod-Einstellungen lassen sich jede Fähigkeit und einige Werte anpassen. Eine optionale Einstellung baut das ganze Set stattdessen auf der Stufe der Raumfahrt-Kriegssärge neu auf: Panzerung, Schilde, Vakuumresistenz, höhere Kosten und ein späteres Forschungsprojekt.
+In den Mod-Einstellungen lassen sich jede Fähigkeit und einige Werte anpassen. Eine optionale Einstellung stellt das ganze Set stattdessen auf die Stufe der Raumfahrt-Kriegssärge um: Panzerung, Schilde, Vakuumresistenz, höhere Kosten und ein späteres Forschungsprojekt.
 
 [hr][/hr]
 [h1]Mod-Kompatibilität[/h1]
 [list]
-[*]Kann gefahrlos zu bestehenden Spielständen hinzugefügt werden.
+[*]Kann gefahrlos zu bestehenden Speicherständen hinzugefügt werden.
 [*]Kann nicht gefahrlos entfernt werden, solange jemand in das Set eingeschweißt ist.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2723801948]Vanilla Factions Expanded - Pirates[/url] und das Biotech-DLC erforderlich.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=1909914131]Save Our Ship 2[/url]: EVA-tauglich nach denselben Regeln wie die Sets aus VFE Pirates.
@@ -32,10 +32,10 @@ In den Mod-Einstellungen lassen sich jede Fähigkeit und einige Werte anpassen. 
 [b]F: Brauche ich Biotech?[/b]
 A: Ja. Giftgas gibt es nur mit Biotech, und das ganze Set baut darauf auf.
 
-[b]F: Was unterscheidet es vom Gefahrenschutz-Set aus VFE Pirates?[/b]
+[b]F: Wie unterscheidet sich der Toxin-Kriegssarg vom Gefahrenschutz-Set aus VFE Pirates?[/b]
 A: Der Gefahrenschutz ist der Allrounder: leichter, feuerfest und immun gegen Vergiftung und psychische Effekte, aber mit dünnerer Panzerung gegen Schnitt und Wucht. Der Toxin-Kriegssarg ist ganz auf Giftgas ausgelegt, im Angriff wie in der Verteidigung. Für die stärkere Panzerung und den Tank zahlt er mit Gewicht und bleibt anfälliger für Giftangriffe, Feuer, extreme Temperaturen usw. Optionale Einstellungen geben jedem der beiden Sets die Vakuumresistenz der Raumfahrt-Kriegssärge, damit du sie nach Belieben voneinander abgrenzen kannst.
 
-[b]F: Wie bekomme ich es?[/b]
+[b]F: Wie bekomme ich das Set?[/b]
 A: Erforsche die Projekte 'spezialisierte Kriegssärge' aus VFE Pirates und 'Giftgas' aus Biotech und schweiße dann einen Kolonisten wie bei jedem anderen Set in der Kriegssarg-Gießerei ein. Die Teile lassen sich nach Belieben mit den Sets aus VFE Pirates kombinieren.
 
 

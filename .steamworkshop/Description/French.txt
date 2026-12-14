@@ -32,11 +32,11 @@ Les paramètres du mod permettent de régler chaque capacité et certaines stati
 [b]Q : Faut-il Biotech ?[/b]
 R : Oui. Le gaz tox n'existe qu'avec Biotech, et tout l'ensemble repose dessus.
 
-[b]Q : En quoi diffère-t-il de l'ensemble Hazard de VFE Pirates ?[/b]
+[b]Q : En quoi le Toxine diffère-t-il de l'ensemble Hazard de VFE Pirates ?[/b]
 R : Le Hazard est polyvalent : plus léger, ignifugé, insensible à l'accumulation toxique et aux effets psychiques, mais avec un blindage plus mince contre les dégâts tranchants et contondants. Le Toxine est conçu pour le seul gaz tox, en attaque comme en défense. Son blindage plus solide et son réservoir se paient en poids, et il reste plus vulnérable au venin, au feu, aux températures extrêmes, etc. Des paramètres facultatifs donnent à l'un ou l'autre ensemble la résistance au vide des warcaskets spatiaux, pour distinguer les deux à votre guise.
 
-[b]Q : Comment l'obtenir ?[/b]
-R : Recherchez le projet « specialised warcaskets » (warcaskets spécialisés) de VFE Pirates et le projet « gaz tox » de Biotech, puis soudez-le sur un colon à la fonderie de warcaskets, comme tout autre ensemble. Combinez librement ses pièces avec celles des ensembles de VFE Pirates.
+[b]Q : Comment obtenir l'ensemble ?[/b]
+R : Recherchez le projet « specialised warcaskets » (warcaskets spécialisés) de VFE Pirates et le projet « gaz tox » de Biotech, puis soudez l'ensemble sur un colon à la fonderie de warcaskets, comme tout autre ensemble. Combinez librement ses pièces avec celles des ensembles de VFE Pirates.
 
 
 [hr][/hr]
