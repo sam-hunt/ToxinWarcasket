@@ -2,7 +2,7 @@
 name: translate
 description: Generate, update, or audit mod localization (DefInjected only) for a target language, grounded in Vanilla Factions Expanded - Pirates warcasket terminology plus vanilla Core/Biotech toxin and gas terminology for Toxin Warcasket's single warcasket set. Use ONLY when explicitly asked to add a language, update translations, or check translation freshness; never start a pass on your own initiative.
 disable-model-invocation: true
-argument-hint: "[language, e.g. German | update | check]"
+argument-hint: "[language, e.g. French | update | check]"
 ---
 
 # Translate
@@ -115,7 +115,7 @@ notes for the shim or flow edit this repo owes before continuing.
   Keyed strings (charges remaining, max charges, reload cost, cost per
   charge, none left), and our own `TXWC_JetTankLow` adds a sixth plural
   slot for the tank's noun. A rendering the language worker's fallback
-  would mangle (a multi-word noun, or German's appended `s`) gets its
+  would mangle (a multi-word noun) gets its
   forms from `1.6/Languages/<Language>/WordInfo/plural.txt`
   (`singular;plural`, one line per noun; Russian also `case.txt` rows for
   both numbers): the game assembles each lookup table from every language
