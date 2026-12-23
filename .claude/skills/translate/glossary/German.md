@@ -22,7 +22,7 @@ the Shipcracker glossary first and prefer its renderings.
 | pauldrons / shoulders / shoulder pads | Schulterpanzer | Ordinary German armor term; "Schultern" alone reads as the body part. |
 | warcasket shell | Kriegssarg-Hülle | Per the compound rule. |
 | warcasket foundry (coined) | Kriegssarg-Gießerei | foundry = Gießerei per Core `FoundryApprentice76.title` = Gießereilehrling. |
-| entomb (coined) | einsargen | Real German verb (to put into a coffin), derived directly from Kriegssarg. The Workshop page's "weld" stays einschweißen, as in English. |
+| entomb (coined) | einsargen | Real German verb (to put into a coffin), derived directly from Kriegssarg. |
 | spacer warcaskets (VFEP research, cited in prose) | 'Raumfahrt-Kriegssärge' | Core `TechLevel_Spacer` = Raumfahrt; single-quoted as a cited label per the language file. Render `specialised warcaskets` in the same shape. |
 | VFEP set names (coined) | Belagerungsbrecher (siegebreaker), Rohling (brute), Wächter (guardian), Kontrolleur (controller), Sarkophag (sarcophagus), Luft-Kriegssarg (aerial) | Plain renderings, pending native review there. |
 | spacer-tech | aus der Raumfahrttechnik | Core `Plasteel.description` / `Synthread.description` render "spacer-tech" exactly so. |
@@ -36,7 +36,7 @@ the Shipcracker glossary first and prefer its renderings.
 | Off / On / default (settings) | Aus / an / Standard | Core Keyed `Off`, `On`, `Default`; "When enabled/disabled" = Wenn aktiviert / Wenn deaktiviert after Core `CommandAllowCutDesc`. |
 | cooldown / cells | Abklingzeit / Zellen | Core Keyed `CooldownTime`, `MapSizeDesc`. |
 | Odyssey (DLC) | Odyssey | Core `ExpansionDef` `Odyssey.label` keeps the English name. |
-| Workshop title | `<Set>`-Kriegssarg, byte-identical to the body label | Contains Kriegssarg. Also the `TXWC_SettingsCategory` value (title coupling). |
+| Mod name (`TXWC_SettingsCategory`) | `<Set>`-Kriegssarg, byte-identical to the body label | Contains Kriegssarg. |
 
 ## Charge nouns
 
@@ -56,10 +56,9 @@ that plural unchanged.
 
 | English | German | Grounding |
 |---|---|---|
-| toxin (set name) / toxin warcasket | Toxin-Kriegssarg (helmet Toxin-Kriegssarg-Helm, shoulders Toxin-Kriegssarg-Schulterpanzer); the series is die Toxin-Baureihe | Coined: "Toxin" is itself a German word (das Toxin), so the name stays; compound rule as inherited. Also the Workshop title and `TXWC_SettingsCategory`. |
+| toxin (set name) / toxin warcasket | Toxin-Kriegssarg (helmet Toxin-Kriegssarg-Helm, shoulders Toxin-Kriegssarg-Schulterpanzer); the series is die Toxin-Baureihe | Coined: "Toxin" is itself a German word (das Toxin), so the name stays; compound rule as inherited. Also the `TXWC_SettingsCategory` value. |
 | Cataphract (VFEP set) | Kataphrakt (Kataphrakt-Entwurf, Kataphrakt-Chassis) | Royalty `Empire_Fighter_Cataphract.label` = Kataphrakt, `Apparel_ArmorCataphract.label` = Kataphraktrüstung. |
 | Hazard (VFEP set) | Gefahrenschutz (Gefahrenschutz-Kriegssarg, das Gefahrenschutz-Set) | Coined: the hazmat set as "hazard protection"; compound rule. |
-| Aerial (VFEP set, Workshop page) | Luft-Kriegssarg | Inherited set name. |
 | specialised warcaskets (VFEP research) | 'spezialisierte Kriegssärge' | Same shape as 'Raumfahrt-Kriegssärge'; lowercase adjective start per the language file's research-label rule. "Specialized warcasket shell/helmet" in prose = spezialisierte Kriegssarg-Hülle / spezialisierter Kriegssarg-Helm. |
 | 7th generation | 7. Generation (die Kriegssärge der 7. Generation) | Shipcracker's "Raumfahrt-Chassis der 10. Generation". VFEP's dashed aside is reflowed as "die zwar untereinander austauschbar sind, im Set aber besser funktionieren". |
 | superior protection and worse weight | mit überlegenem Schutz und höherem Gewicht | Coined, plain description wording. |
@@ -73,7 +72,6 @@ that plural unchanged.
 | toxic fallout | giftiger Fallout | Core `ToxicFallout.label`. |
 | rot stink | Verwesungsgeruch | Core `ToxicEnvironmentResistance.description`. |
 | toxic buildup | Vergiftung | Core `ToxicBuildup.label`. |
-| deadlife dust (Workshop page) | Deadlife-Staub | Core Keyed `DeadlifeDust`. |
 | smoke | Rauch | Core `Smoke.label`. |
 | sharp / blunt (armor) | Schnitt / Wucht | Core `ArmorRating_Sharp.label` / `ArmorRating_Blunt.label`. |
 | vacuum resistance | Vakuumresistenz (adj. vakuumresistent) | Odyssey `VacuumResistance.label`. |
@@ -93,9 +91,9 @@ that plural unchanged.
 | tox absorption (VREW gene, no German source) | Giftgasabsorption | Coined: Giftgas (Biotech `ToxGas.label`) + Absorption (the absorb row above); VREW ships English only. |
 | pollution mutations (VREW, no German source) | Verseuchungsmutationen | Coined: Verseuchung (Biotech `PollutedTerrain.label`) + Mutation; no "mutation" string in Core or Biotech de. |
 | keeping (mutations) active / counts as | hält ... aktiv / zählt als | Coined: an on-state while gas is present, not growth. |
-| Tox absorption from the tank (settings toggle) / feed (verb) | Giftgasabsorption aus dem Tank / speisen | Noun-phrase label like the vacuum toggles; speisen (the Workshop bullet's verb) as in supplying a system. |
+| Tox absorption from the tank (settings toggle) / feed (verb) | Giftgasabsorption aus dem Tank / speisen | Noun-phrase label like the vacuum toggles; speisen as in supplying a system. |
 | tox cloud | Giftgaswolke | Coined: Giftgas + Wolke (Wolke as in `TXWC_VentRateDesc`). |
-| Default: on. | Standard: an. | The file's `Standard: aus.` with the "On" row above (Core Keyed `On`). Workshop bullet: (Einstellung, standardmäßig an). |
+| Default: on. | Standard: an. | The file's `Standard: aus.` with the "On" row above (Core Keyed `On`). |
 | (requires Vanilla Races Expanded - Waster) | (erfordert Vanilla Races Expanded - Waster) | Same shape as the Odyssey suffix; the mod title stays English. |
 
 ## Grounded in the v1.2 update pass
@@ -110,7 +108,7 @@ that plural unchanged.
 | 10th generation paragraph (VFEP lore) | Die Kriegssärge der 10. Generation gingen eigentlich aus erbeuteten Piratenmodellen hervor ... | Translated (no community VFEP German pack available); register of this file's 7th-gen paragraph. power armour = Powerrüstungen (Core `Fabrication.description`); dreadnoughts = wandelnde Schlachtschiffe; "armour series" = Baureihen, as in the 7th-gen paragraph. |
 | veteran raiders (VFEP's veteran pirates in spacer warcaskets) | Veteranen unter den Piraten ... bei Überfällen | Coined: Core `MechWarVeteran77.titleShort` = Veteran; VFEP's raiders are pirates. |
 | spacer armor and insulation / shield bubble / spacer components | Raumfahrt-Panzerung und -Isolierung / Schutzschild / Hightech-Bauteile | Core `Insulation_Cold.label` (Isolierung), Core `Make_ComponentSpacer.label` (Hightech-Bauteil); Schutzschild per Shipcracker's shield bubble row. |
-| psychic resistance (spacer tier desc) | Resistenz gegen ... mentale Effekte | Core renders psychic as mental (`PsychicSensitivity.label` = mentale Sensibilität, `PsychicShock` = mentaler Schock). The Workshop FAQ's older "psychische Effekte" is left as is. |
+| psychic resistance (spacer tier desc) | Resistenz gegen ... mentale Effekte | Core renders psychic as mental (`PsychicSensitivity.label` = mentale Sensibilität, `PsychicShock` = mentaler Schock). |
 
 ## Pending native review
 
@@ -128,15 +126,13 @@ Gasdüsen for the hardware; Spriteinheit as the tank's charge noun (feminine
 but missing from the Gender tables, so the one vanilla gender switch over a
 charge noun prints "einen Spriteinheit"; a mod `WordInfo/Gender/Female.txt`
 line would fix it, the same gap exists for Shipcracker's Treibstoffeinheit);
-the free prose of the three descriptions, the ability and jet descriptions and
-the Workshop page.
+the free prose of the three descriptions and the ability and jet descriptions.
 
 The Vanilla Races Expanded - Waster update pass (machine-assisted):
 Giftgasabsorption for the VREW tox absorption gene; Verseuchungsmutationen
 for its pollution mutations; speisen for the tank feeding the gene (toggle
 label "Tank speist die Giftgasabsorption der Ödländer"); Giftgaswolke; the
-toggle tooltip and the Workshop bullet (Der Tank speist das Gen
-'Giftgasabsorption' eines Ödländer-Piloten).
+toggle tooltip.
 
 The v1.2 update pass (machine-assisted): Anvisierungsdauer, Raumfahrt-Stufe
 and its toggle and suffix, the "mit Standardschutz" spacer opener, the
