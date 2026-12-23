@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- EN: Toxin Warcasket -->
+  <TXWC_SettingsCategory>Toxin-Kriegssarg</TXWC_SettingsCategory>
+
+  <!-- EN: Tox gas tank -->
+  <TXWC_SectionTank>Giftgastank</TXWC_SectionTank>
+  <!-- EN: Gas jet -->
+  <TXWC_SectionJet>Gasstoß</TXWC_SectionJet>
+  <!-- EN: Absorb gas -->
+  <TXWC_SectionAbsorb>Gas absorbieren</TXWC_SectionAbsorb>
+  <!-- EN: Miscellaneous -->
+  <TXWC_SectionMisc>Sonstiges</TXWC_SectionMisc>
+
+  <!-- EN: Tank capacity (chemfuel) -->
+  <TXWC_TankCapacity>Tankkapazität (Sprit)</TXWC_TankCapacity>
+  <!-- EN: The amount of chemfuel the tank holds when full. Default: {0}. -->
+  <TXWC_TankCapacityDesc>Die Menge an Sprit, die der Tank im vollen Zustand fasst. Standard: {0}.</TXWC_TankCapacityDesc>
+
+  <!-- EN: Tox gas per chemfuel (cells) -->
+  <TXWC_GasPerChemfuel>Giftgas pro Sprit (Zellen)</TXWC_GasPerChemfuel>
+  <!-- EN: The number of cells of tox gas each chemfuel makes, whether it is vented, sprayed, or burst from the tank when the pilot goes down. Absorbing gas refills the tank at the same rate. For comparison, a tox pack makes 45 cells from 35 chemfuel. Default: {0}. -->
+  <TXWC_GasPerChemfuelDesc>Die Anzahl der Zellen Giftgas, die jede Einheit Sprit erzeugt, egal ob sie abgelassen, versprüht oder aus dem Tank freigesetzt wird, wenn der Pilot zu Boden geht. Das Absorbieren von Gas füllt den Tank mit derselben Rate wieder auf. Zum Vergleich: Ein Giftrucksack erzeugt aus 35 Sprit 45 Zellen. Standard: {0}.</TXWC_GasPerChemfuelDesc>
+
+  <!-- EN: Vent rate (chemfuel per second) -->
+  <TXWC_VentRate>Ablassrate (Sprit pro Sekunde)</TXWC_VentRate>
+  <!-- EN: The amount of chemfuel released each second while the vents are open. A faster vent makes a wider cloud that clears sooner. Default: {0}. -->
+  <TXWC_VentRateDesc>Die Menge an Sprit, die pro Sekunde abgelassen wird, solange die Ventile offen sind. Schnelleres Ablassen erzeugt eine breitere Wolke, die sich früher auflöst. Standard: {0}.</TXWC_VentRateDesc>
+
+  <!-- EN: A full tank holds {0} chemfuel, enough for {1} cells of tox gas or about {2} tox packs. Venting empties it in {3} seconds. -->
+  <TXWC_TankSummary>Ein voller Tank fasst {0} Sprit, genug für {1} Zellen Giftgas oder etwa {2} Giftrucksäcke. Das Ablassen leert ihn in {3} Sekunden.</TXWC_TankSummary>
+
+  <!-- EN: Cost (chemfuel) -->
+  <TXWC_JetCost>Kosten (Sprit)</TXWC_JetCost>
+  <!-- EN: The amount of chemfuel each gas jet draws from the tank. Without a tank, the jets stored in the shoulders reload for the same amount. Default: {0}. -->
+  <TXWC_JetCostDesc>Die Menge an Sprit, die jeder Gasstoß aus dem Tank verbraucht. Ohne Tank werden die in den Schulterpanzern gespeicherten Gasstöße für dieselbe Menge nachgeladen. Standard: {0}.</TXWC_JetCostDesc>
+
+  <!-- EN: Jets without a tank -->
+  <TXWC_JetReserve>Gasstöße ohne Tank</TXWC_JetReserve>
+  <!-- EN: The number of gas jets the shoulders carry on their own. They are only used when no tank is worn, and reload with chemfuel. Default: {0}. -->
+  <TXWC_JetReserveDesc>Die Anzahl der Gasstöße, die die Schulterpanzer selbst fassen. Sie kommen nur zum Einsatz, wenn kein Tank getragen wird, und werden mit Sprit nachgeladen. Standard: {0}.</TXWC_JetReserveDesc>
+
+  <!-- EN: Needs {COUNT} {CHARGENOUN_plural} in the tank. -->
+  <TXWC_JetTankLow>Benötigt {COUNT} {CHARGENOUN_plural} im Tank.</TXWC_JetTankLow>
+
+  <!-- EN: Cone width (degrees) -->
+  <TXWC_JetConeWidth>Kegelbreite (Grad)</TXWC_JetConeWidth>
+  <!-- EN: The width of the cone the gas jet sprays. A wider cone spreads the same gas thinner. Default: {0}. -->
+  <TXWC_JetConeWidthDesc>Die Breite des Kegels, den der Gasstoß versprüht. Ein breiterer Kegel verteilt dasselbe Gas dünner. Standard: {0}.</TXWC_JetConeWidthDesc>
+
+  <!-- EN: Range (cells) -->
+  <TXWC_JetRange>Reichweite (Zellen)</TXWC_JetRange>
+  <!-- EN: The distance the gas jet reaches. Default: {0}. -->
+  <TXWC_JetRangeDesc>Die Entfernung, die der Gasstoß erreicht. Standard: {0}.</TXWC_JetRangeDesc>
+
+  <!-- EN: Aiming time (seconds) -->
+  <TXWC_JetWarmup>Anvisierungsdauer (Sekunden)</TXWC_JetWarmup>
+  <!-- EN: The time the pilot takes to aim the gas jet before it fires. Default: {0}. -->
+  <TXWC_JetWarmupDesc>Die Zeit, die der Pilot braucht, um den Gasstoß anzuvisieren, bevor er abgefeuert wird. Standard: {0}.</TXWC_JetWarmupDesc>
+
+  <!-- EN: Each jet draws {0} chemfuel and sprays {1} cells of tox gas, about {2} tox packs. A full tank holds {3} jets and the shoulders alone hold {4}. -->
+  <TXWC_JetSummary>Jeder Gasstoß verbraucht {0} Sprit und versprüht {1} Zellen Giftgas, etwa {2} Giftrucksäcke. Ein voller Tank fasst {3} Gasstöße, die Schulterpanzer allein {4}.</TXWC_JetSummary>
+
+  <!-- EN: Radius (cells) -->
+  <TXWC_AbsorbRadius>Radius (Zellen)</TXWC_AbsorbRadius>
+  <!-- EN: The distance around the pilot that gas is drawn in from. Default: {0}. -->
+  <TXWC_AbsorbRadiusDesc>Die Entfernung rund um den Piloten, aus der Gas angesaugt wird. Standard: {0}.</TXWC_AbsorbRadiusDesc>
+
+  <!-- EN: Duration (seconds) -->
+  <TXWC_AbsorbDuration>Dauer (Sekunden)</TXWC_AbsorbDuration>
+  <!-- EN: The time the respirator keeps drawing gas in after each use. Default: {0}. -->
+  <TXWC_AbsorbDurationDesc>Die Zeit, die das Atemgerät nach jeder Anwendung weiter Gas ansaugt. Standard: {0}.</TXWC_AbsorbDurationDesc>
+
+  <!-- EN: Cooldown (hours) -->
+  <TXWC_AbsorbCooldown>Abklingzeit (Stunden)</TXWC_AbsorbCooldown>
+  <!-- EN: The time the pilot must wait after absorbing gas before absorbing again. Default: {0}. -->
+  <TXWC_AbsorbCooldownDesc>Die Zeit, die der Pilot nach dem Absorbieren von Gas warten muss, bevor er erneut absorbieren kann. Standard: {0}.</TXWC_AbsorbCooldownDesc>
+
+  <!-- EN: Absorbing gas draws from the {0} cells around the pilot. A full cloud over all of them refills {1} chemfuel. -->
+  <TXWC_AbsorbSummary>Beim Absorbieren wird Gas aus den {0} Zellen um den Piloten angesaugt. Eine volle Wolke über allen Zellen füllt {1} Sprit wieder auf.</TXWC_AbsorbSummary>
+
+  <!-- EN: Spacer tier -->
+  <TXWC_SpacerTier>Raumfahrt-Stufe</TXWC_SpacerTier>
+  <!-- EN: When enabled, the toxin warcasket is rebuilt as a 10th generation spacer warcasket like the siegebreaker. It gains spacer plating and insulation, a shield bubble, resistance to toxins, psychic effects and vacuum{0}, and loses its speed penalty, but it costs spacer components and plasteel, needs the spacer warcaskets research, and can be worn by veteran raiders. When disabled, it stays a 7th generation set. Default: off. -->
+  <TXWC_SpacerTierDesc>Wenn aktiviert, wird der Toxin-Kriegssarg wie der Belagerungsbrecher als Raumfahrt-Kriegssarg der 10. Generation neu aufgebaut. Er erhält Raumfahrt-Panzerung und -Isolierung, einen Schutzschild sowie Resistenz gegen Gifte, mentale Effekte und Vakuum{0}. Er verlangsamt den Piloten nicht mehr, kostet aber Hightech-Bauteile und Plastahl. Außerdem erfordert er das Forschungsprojekt 'Raumfahrt-Kriegssärge' und kann von Veteranen unter den Piraten getragen werden. Wenn deaktiviert, bleibt er ein Set der 7. Generation. Standard: aus.</TXWC_SpacerTierDesc>
+
+  <!-- EN: Specialized spacer-tech warcasket shell with standard protection, equipped with a tox gas tank that vents around the pilot. -->
+  <TXWC_SpacerShortDescription_Armor>Eine spezialisierte Kriegssarg-Hülle aus der Raumfahrttechnik mit Standardschutz. Ein eingebauter Giftgastank lässt Gas rund um den Piloten ab.</TXWC_SpacerShortDescription_Armor>
+  <!-- EN: Specialized spacer-tech warcasket pauldrons with standard protection, equipped with shoulder-mounted jets that spray tox gas from the shell's tank. -->
+  <TXWC_SpacerShortDescription_Shoulders>Spezialisierte Kriegssarg-Schulterpanzer aus der Raumfahrttechnik mit Standardschutz. Auf den Schultern sitzen Düsen, die Giftgas aus dem Tank der Hülle versprühen.</TXWC_SpacerShortDescription_Shoulders>
+  <!-- EN: Specialized spacer-tech warcasket helmet with standard protection, equipped with a respirator that keeps out tox gas and draws it back into the tank. -->
+  <TXWC_SpacerShortDescription_Helmet>Ein spezialisierter Kriegssarg-Helm aus der Raumfahrttechnik mit Standardschutz. Sein Atemgerät hält Giftgas fern und saugt es in den Tank zurück.</TXWC_SpacerShortDescription_Helmet>
+  <!-- EN: 10th generation warcaskets were actually adapted from captured pirate rigs, with government military research divisions improving them with advanced power armor designs. Access to a greater amount of high quality resources and the objective of equipping them onto combat veterans that would otherwise be unable to serve meant the program created single-user operated dreadnoughts. The versatility of the armors have been improved, generally reducing restrictions on mixing pieces of different armor series even across generations. -->
+  <TXWC_SpacerLoreGeneration>Die Kriegssärge der 10. Generation gingen eigentlich aus erbeuteten Piratenmodellen hervor, die militärische Forschungsabteilungen von Regierungen mit fortschrittlichen Entwürfen für Powerrüstungen verbesserten. Da mehr hochwertige Rohstoffe zur Verfügung standen und Kriegsveteranen ausgerüstet werden sollten, die sonst nicht mehr dienstfähig wären, brachte das Programm wandelnde Schlachtschiffe für einen einzigen Piloten hervor. Auch die Vielseitigkeit der Rüstungen wurde verbessert, sodass sich Teile verschiedener Baureihen meist mit weniger Einschränkungen kombinieren lassen, selbst über Generationen hinweg.</TXWC_SpacerLoreGeneration>
+  <!-- EN: The Toxin series was built around a tox gas tank for chemical warfare. The tank in the shell feeds vents around the pilot and the gas jets on the pauldrons, and the respirator in the helmet draws gas back into it. The objective was a pilot who could gas a position and then walk into it, and clear the air again once the fighting was done. Together the pieces make the pilot immune to toxins. -->
+  <TXWC_SpacerLoreSeries>Die Toxin-Baureihe wurde um einen Giftgastank herum für die chemische Kriegsführung gebaut. Der Tank in der Hülle speist Ventile rund um den Piloten und die Gasdüsen an den Schulterpanzern, und das Atemgerät im Helm saugt Gas in den Tank zurück. Ziel war ein Pilot, der eine Stellung unter Gas setzen, dann hineinstürmen und die Luft nach dem Kampf wieder reinigen kann. Zusammen machen die Teile den Piloten immun gegen Gifte.</TXWC_SpacerLoreSeries>
+
+  <!-- EN: Toxin warcasket vacuum resistance -->
+  <TXWC_ToxinVacuum>Vakuumresistenz des Toxin-Kriegssargs</TXWC_ToxinVacuum>
+  <!-- EN: When enabled, the toxin warcasket resists vacuum like a spacer warcasket, with none of the tier's other changes. When disabled, it is as exposed to vacuum as the other 7th generation sets. Default: off. -->
+  <TXWC_ToxinVacuumDesc>Wenn aktiviert, ist der Toxin-Kriegssarg wie ein Raumfahrt-Kriegssarg vakuumresistent, ohne die übrigen Änderungen der Stufe. Wenn deaktiviert, ist er dem Vakuum so ausgesetzt wie die anderen Sets der 7. Generation. Standard: aus.</TXWC_ToxinVacuumDesc>
+  <!-- EN:  (included by spacer tier) -->
+  <TXWC_IncludedInSpacerTierSuffix> (in Raumfahrt-Stufe enthalten)</TXWC_IncludedInSpacerTierSuffix>
+
+  <!-- EN: Hazard warcasket vacuum resistance -->
+  <TXWC_HazardVacuum>Vakuumresistenz des Gefahrenschutz-Kriegssargs</TXWC_HazardVacuum>
+  <!-- EN: When enabled, the hazard warcasket resists vacuum like a spacer warcasket. When disabled, it is left as Vanilla Factions Expanded - Pirates ships it. Default: off. -->
+  <TXWC_HazardVacuumDesc>Wenn aktiviert, ist der Gefahrenschutz-Kriegssarg wie ein Raumfahrt-Kriegssarg vakuumresistent. Wenn deaktiviert, bleibt er so, wie ihn Vanilla Factions Expanded - Pirates ausliefert. Standard: aus.</TXWC_HazardVacuumDesc>
+  <!-- EN:  (requires restart) -->
+  <TXWC_RequiresRestartSuffix> (erfordert Neustart)</TXWC_RequiresRestartSuffix>
+  <!-- EN:  (requires Odyssey) -->
+  <TXWC_RequiresOdysseySuffix> (erfordert Odyssey)</TXWC_RequiresOdysseySuffix>
+
+  <!-- EN: Tox absorption from the tank -->
+  <TXWC_FeedToxAbsorption>Giftgasabsorption aus dem Tank</TXWC_FeedToxAbsorption>
+  <!-- EN: When enabled, a tank with gas in it counts as tox gas for a pilot with the tox absorption gene from {0}, so their pollution mutations stay active. No gas is used. When disabled, the gene only reacts to gas in the air. Default: on. -->
+  <TXWC_FeedToxAbsorptionDesc>Wenn aktiviert, zählt ein Tank mit Gas für einen Piloten mit dem Gen 'Giftgasabsorption' aus {0} als Giftgas, sodass seine Verseuchungsmutationen aktiv bleiben. Dabei wird kein Gas verbraucht. Wenn deaktiviert, reagiert das Gen nur auf Gas in der Luft. Standard: an.</TXWC_FeedToxAbsorptionDesc>
+  <!-- EN:  (requires Vanilla Races Expanded - Waster) -->
+  <TXWC_RequiresVREWasterSuffix> (erfordert Vanilla Races Expanded - Waster)</TXWC_RequiresVREWasterSuffix>
+
+  <!-- EN:  (default) -->
+  <TXWC_DefaultSuffix> (Standard)</TXWC_DefaultSuffix>
+
+</LanguageData>
